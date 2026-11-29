@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Переказ книги</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 0 14mm; }
+  @page cover { margin: 0; }
+  :root{
+    --violet:#4b2a7b; --violet-d:#2e1850; --violet-l:#efe9f7;
+    --gold:#b8963e; --gold-l:#f6efdc; --ink:#2a2433; --muted:#6d6578;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; background:#fff; color:var(--ink); }
+  body{ font-family:'Lora', Georgia, serif; font-size:11.3pt; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  /* ---------- COVER ---------- */
+  .cover{
+    width:210mm; height:297mm; position:relative; overflow:hidden;
+    background: radial-gradient(ellipse at 30% 20%, #6a3fa5 0%, var(--violet) 45%, var(--violet-d) 100%);
+    color:#fff; page-break-after:always; padding:26mm 22mm; page:cover;
+    display:flex; flex-direction:column;
+  }
+  .cover::before{ content:""; position:absolute; inset:10mm; border:1.2pt solid rgba(214,182,100,.65); pointer-events:none; }
+  .cover::after{ content:""; position:absolute; inset:12mm; border:.5pt solid rgba(214,182,100,.35); pointer-events:none; }
+  .kicker{ font-family:'Inter',sans-serif; letter-spacing:.35em; text-transform:uppercase; font-size:10pt; color:#e3c97e; margin-top:18mm; }
+  .cover h1{ font-family:'Playfair Display',serif; font-weight:900; font-size:56pt; line-height:.98; margin:8mm 0 0; color:#d9bc6c; text-transform:uppercase; letter-spacing:.01em; }
+  .cover h1 span{ display:block; color:#fff; }
+  .subtitle{ font-style:italic; font-size:14pt; color:#e8dff5; margin-top:8mm; max-width:120mm; }
+  .author{ font-family:'Playfair Display',serif; font-size:26pt; margin-top:10mm; color:#fff; }
+  .rule{ width:40mm; height:2pt; background:#d9bc6c; margin:9mm 0 0; }
+  .seal{ position:absolute; right:24mm; top:118mm; width:44mm; height:44mm; border-radius:50%;
+    background:#b8963e; color:#3b2160; display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'Playfair Display',serif; font-weight:700; font-size:11pt; line-height:1.25; padding:6mm; box-shadow:0 0 0 2mm rgba(184,150,62,.25); transform:rotate(-8deg); }
+  .student{ margin-top:auto; font-family:'Inter',sans-serif; font-size:11pt; color:#e8dff5; line-height:1.7; }
+  .student b{ color:#fff; font-weight:600; font-size:13pt; }
+
+  /* ---------- PAGES ---------- */
+  .page{ padding:0 20mm; }
+  .sec{ margin:0 0 7mm; break-inside:auto; }
+  h2{ font-family:'Playfair Display',serif; color:var(--violet); font-size:20pt; margin:0 0 3mm; line-height:1.15; break-after:avoid; }
+  h2 small{ display:block; font-family:'Inter',sans-serif; font-size:8.5pt; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:1mm; }
+  p{ margin:0 0 2.6mm; text-align:justify; hyphens:auto; }
+
+  .lesson{ display:grid; grid-template-columns:16mm 1fr; gap:5mm; margin:0 0 7mm; }
+  .num{ width:16mm; height:16mm; border-radius:50%; background:var(--violet); color:#e3c97e; font-family:'Playfair Display',serif; font-weight:800; font-size:20pt; display:flex; align-items:center; justify-content:center; }
+  .lesson h2{ font-size:17pt; margin-top:1.5mm; }
+
+  .key{ background:var(--gold-l); border-left:3.5pt solid var(--gold); padding:3mm 4.5mm; margin:3mm 0 0; border-radius:0 2mm 2mm 0; font-size:10.6pt; break-inside:avoid; }
+  .key b{ font-family:'Inter',sans-serif; font-size:8pt; letter-spacing:.2em; text-transform:uppercase; color:#8a6d22; display:block; margin-bottom:.6mm; }
+  .quote{ font-family:'Playfair Display',serif; font-style:italic; font-size:14pt; color:var(--violet); text-align:center; margin:5mm 8mm; line-height:1.35; break-inside:avoid; }
+  .quote::before{ content:"«"; color:var(--gold); } .quote::after{ content:"»"; color:var(--gold); }
+
+  table.dads{ width:100%; border-collapse:separate; border-spacing:0; margin:4mm 0 2mm; font-size:10.4pt; break-inside:avoid; border-radius:2.5mm; overflow:hidden; border:1pt solid #ddd3ea; }
+  .dads th{ font-family:'Playfair Display',serif; font-size:13pt; padding:3mm; color:#fff; }
+  .dads th.poor{ background:#7d7189; } .dads th.rich{ background:var(--violet); } .dads th.t{ background:var(--violet-d); color:#e3c97e; font-family:'Inter',sans-serif; font-size:8.5pt; letter-spacing:.15em; text-transform:uppercase; }
+  .dads td{ padding:2.4mm 3mm; border-top:1pt solid #e7e0f0; vertical-align:top; line-height:1.4; }
+  .dads td:first-child{ font-family:'Inter',sans-serif; font-size:8.8pt; font-weight:600; color:var(--muted); width:24%; background:#faf8fc; }
+  .dads td:nth-child(3){ background:var(--violet-l); }
+
+  .ab{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:4mm 0 2mm; break-inside:avoid; }
+  .card{ border-radius:2.5mm; padding:3.5mm 4mm; font-size:10.3pt; line-height:1.45; }
+  .card h4{ margin:0 0 1.5mm; font-family:'Playfair Display',serif; font-size:14pt; }
+  .card .arrow{ font-family:'Inter',sans-serif; font-size:8.5pt; font-weight:600; letter-spacing:.05em; display:block; margin-bottom:2mm; }
+  .asset{ background:#e8f3ea; border:1pt solid #b9dcc0; } .asset h4,.asset .arrow{ color:#2f7a45; }
+  .liab{ background:#fbeaea; border:1pt solid #efc1c1; } .liab h4,.liab .arrow{ color:#a83a3a; }
+  .card ul{ margin:0; padding-left:4.5mm; }
+
+  .flow{ display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:3mm 0 1mm; break-inside:avoid; }
+  .flow div{ background:#faf8fc; border:1pt solid #e2d9ee; border-radius:2mm; padding:2.5mm 3mm; font-size:9.6pt; line-height:1.4; }
+  .flow b{ display:block; font-family:'Playfair Display',serif; color:var(--violet); font-size:11.5pt; margin-bottom:.8mm; }
+
+  .chips{ display:grid; grid-template-columns:repeat(5,1fr); gap:2.5mm; margin:3mm 0 3mm; break-inside:avoid; }
+  .chip{ text-align:center; background:var(--violet); color:#fff; border-radius:2mm; padding:3mm 1mm 2.5mm; font-family:'Inter',sans-serif; font-weight:600; font-size:9.3pt; }
+  .chip span{ display:block; font-family:'Playfair Display',serif; color:#e3c97e; font-size:15pt; line-height:1; margin-bottom:1mm; }
+
+  .impr{ background:var(--violet-l); border-radius:3mm; padding:5mm 6mm 3mm; margin-top:3mm; break-inside:avoid; }
+  .impr h2{ margin-bottom:2mm; }
+  .ornament{ text-align:center; color:var(--gold); letter-spacing:.6em; margin:6mm 0 0; font-size:11pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">Переказ книги</div>
+  <h1>Багатий тато,<span>бідний тато</span></h1>
+  <div class="subtitle">Що знають про гроші багаті батьки і не знають бідні</div>
+  <div class="rule"></div>
+  <div class="author">Роберт Кійосакі</div>
+  <div class="seal">6 уроків про гроші, яких не вчать у школі</div>
+  <div class="student">
+    Виконала: студентка 1 курсу, 2 групи<br>
+    <b>Печена Анастасія Олексіївна</b><br>
+    Факультет міжнародних економічних відносин
+  </div>
+</section>
+
+<main class="page">
+
+  <div class="sec">
+    <h2><small>Вступ</small>Про що ця книга</h2>
+    <p>Книга побудована як історія самого автора. Роберт Кійосакі виріс на Гаваях, і в дитинстві в нього було «два тата». Перший – його рідний батько: високоосвічена людина, доктор наук, керівник у системі освіти штату. Другий – батько його найкращого друга Майка, який не закінчив навіть школи, але став одним із найбагатших людей на Гаваях. Рідного батька автор називає «бідним татом», а батька Майка – «багатим татом».</p>
+    <p>Обидва чоловіки були розумними й працьовитими, але мали протилежні погляди на гроші. Роберт вирішив слухати багатого тата, і вся книга – це уроки, які він від нього отримав.</p>
+
+    <table class="dads">
+      <tr><th class="t"></th><th class="poor">Бідний тато</th><th class="rich">Багатий тато</th></tr>
+      <tr><td>Навчання</td><td>«Добре вчися, щоб знайти надійну роботу»</td><td>«Вчися, щоб створити власну справу»</td></tr>
+      <tr><td>Коли бракує грошей</td><td>«Я не можу собі цього дозволити»</td><td>«Як я можу собі це дозволити?»</td></tr>
+      <tr><td>Гроші</td><td>Працює заради грошей</td><td>Змушує гроші працювати на себе</td></tr>
+      <tr><td>Ризик</td><td>Уникає ризику, цінує стабільність</td><td>Вчиться керувати ризиком</td></tr>
+      <tr><td>Будинок</td><td>Найбільша інвестиція</td><td>Пасив, який забирає гроші</td></tr>
+    </table>
+    <div class="quote">Фраза «я не можу» вимикає мозок, а питання «як я можу?» змушує його працювати</div>
+  </div>
+
+  <div class="lesson">
+    <div class="num">1</div>
+    <div>
+      <h2><small>Урок перший</small>Багаті не працюють заради грошей</h2>
+      <p>Коли Роберту й Майку було по дев’ять років, вони захотіли розбагатіти й попросили багатого тата навчити їх. Той узяв хлопців працювати у свій магазин: щосуботи вони протирали пил із полиць за 10 центів на годину. Через кілька тижнів Роберт розлютився, бо робота нудна, а платять копійки, і пішов скаржитися. Саме цього багатий тато й чекав. Він пояснив, що більшість дорослих усе життя живуть так само: працюють на когось, скаржаться, але нічого не змінюють, бо ними керують два почуття – страх (залишитися без грошей) і жадібність (бажання купити більше).</p>
+      <p>Потім багатий тато запропонував працювати взагалі безкоштовно, і хлопці змушені були думати, як заробити самим. Вони помітили, що в магазині непродані комікси просто викидають, домовилися забирати їх собі й відкрили в підвалі «бібліотеку коміксів»: діти платили за вхід і читали. Хлопці заробляли, навіть коли їх самих там не було.</p>
+      <div class="key"><b>Головна думка</b>Гроші мають працювати на тебе, а не ти на гроші. Життя по колу «робота – зарплата – рахунки – знову робота» автор називає «щурячими перегонами».</div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="num">2</div>
+    <div>
+      <h2><small>Урок другий</small>Навіщо потрібна фінансова грамотність</h2>
+      <p>Це, на мою думку, найважливіший розділ. Багатий тато пояснює одне просте правило: треба знати різницю між активом і пасивом і купувати активи.</p>
+      <div class="ab">
+        <div class="card asset"><h4>Актив</h4><span class="arrow">↓ КЛАДЕ ГРОШІ В КИШЕНЮ</span>
+          <ul><li>власний бізнес</li><li>акції та облігації</li><li>нерухомість, яку здаєш в оренду</li><li>авторські права</li></ul></div>
+        <div class="card liab"><h4>Пасив</h4><span class="arrow">↑ ЗАБИРАЄ ГРОШІ З КИШЕНІ</span>
+          <ul><li>кредити</li><li>машина та дорогі речі</li><li>власний будинок (податки, ремонт, комуналка)</li></ul></div>
+      </div>
+      <p>Автор показує це на схемах руху грошей:</p>
+      <div class="flow">
+        <div><b>Бідні</b>Зарплата → одразу на витрати</div>
+        <div><b>Середній клас</b>Зарплата → кредити на будинок і машину (пасиви)</div>
+        <div><b>Багаті</b>Дохід → активи → новий дохід</div>
+      </div>
+      <div class="key"><b>Головна думка</b>Важливо не скільки людина заробляє, а скільки вона зберігає і куди вкладає. Автор наводить приклади людей, які заробляли мільйони, але залишилися ні з чим, бо не мали фінансової освіти.</div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="num">3</div>
+    <div>
+      <h2><small>Урок третій</small>Займайся своєю справою</h2>
+      <p>Тут автор розповідає про Рея Крока, засновника McDonald’s. Виступаючи перед студентами, він запитав, у якому бізнесі він працює. Усі засміялися: «Звичайно, у бізнесі гамбургерів». А Рей Крок відповів, що насправді його бізнес – нерухомість, бо компанія володіє землею, на якій стоять ресторани.</p>
+      <div class="key"><b>Головна думка</b>Професія дає зарплату, а своя справа – це твої активи. Не варто кидати роботу: краще паралельно поступово створювати власні активи й не витрачати гроші на розкіш, поки активи не почнуть її оплачувати.</div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="num">4</div>
+    <div>
+      <h2><small>Урок четвертий</small>Історія податків і сила корпорацій</h2>
+      <p>Багатий тато пояснює, що податки спочатку запроваджували, щоб «карати багатих», але в результаті найбільше їх платять середній клас і бідні. Багаті ж знають закони і використовують корпорації. Найманий працівник заробляє, сплачує податки, а потім витрачає те, що залишилося. Власник компанії заробляє, оплачує витрати компанії і лише потім сплачує податки із залишку.</p>
+      <div class="key"><b>Головна думка</b>Знання законів і фінансів – це сила. Хто їх не знає, той переплачує.</div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="num">5</div>
+    <div>
+      <h2><small>Урок п’ятий</small>Багаті винаходять гроші</h2>
+      <p>Автор пише, що найцінніший актив – це наш розум. Фінансово грамотна людина бачить можливості там, де інші бачать проблеми. Роберт розповідає, як під час кризи на ринку нерухомості купував будинки дуже дешево і швидко перепродавав їх із прибутком. Більшість людей бояться помилитися і тому залишаються бідними, а для багатих помилки – це спосіб навчитися.</p>
+      <div class="key"><b>Головна думка</b>Головне – не гроші, а сміливість, знання і вміння діяти.</div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="num">6</div>
+    <div>
+      <h2><small>Урок шостий</small>Працюй, щоб навчатися, а не заради грошей</h2>
+      <p>Мені запам’ятався випадок із журналісткою із Сінгапуру, яка мріяла стати відомою письменницею. Автор порадив їй пройти курси продажів, і вона образилася, бо вважала це принизливим. Тоді він показав їй, що на обкладинці його книги написано «автор бестселера», а не «автор, який найкраще пише».</p>
+      <p>Тому автор радить обирати роботу не за зарплатою, а за тим, чого там можна навчитися: продажів, спілкування, управління людьми, бухгалтерії, інвестування. Він сам після навчання працював продавцем у компанії Xerox, щоб подолати сором’язливість і навчитися продавати.</p>
+      <div class="key"><b>Головна думка</b>Вузькі спеціалісти, які знають «все про щось одне», часто бідні, бо не вміють вести справу. Важливо вміти не лише добре робити свою справу, а й продавати її.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><small>Перешкоди</small>Що заважає людям стати багатими</h2>
+    <p>Наприкінці книги автор називає п’ять перешкод, через які навіть фінансово грамотні люди не багатіють:</p>
+    <div class="chips">
+      <div class="chip"><span>1</span>Страх втратити гроші</div>
+      <div class="chip"><span>2</span>Цинізм і сумніви</div>
+      <div class="chip"><span>3</span>Лінощі</div>
+      <div class="chip"><span>4</span>Погані звички</div>
+      <div class="chip"><span>5</span>Зарозумілість</div>
+    </div>
+    <p>Окремо він радить <b>«спочатку платити собі»</b>: кожного разу, коли отримуєш гроші, частину відкладати на активи, а не витрачати все на рахунки й покупки. Також він дає поради, з чого почати: знайти мету, сильнішу за звичку витрачати, обирати друзів, які розуміються на грошах, постійно навчатися і віддавати – тобто ділитися тим, чого хочеш отримати.</p>
+  </div>
+
+  <div class="impr">
+    <h2><small>Висновок</small>Мої враження</h2>
+    <p>Книга читається легко, бо це не підручник, а історія з життя з простими прикладами. Найбільше мене вразила думка, що будинок і машина в кредит – це не актив, а пасив, і що вміти розпоряджатися грошима важливіше, ніж просто багато заробляти. Також мені сподобалася ідея змінити фразу «я не можу собі цього дозволити» на «як я можу собі це дозволити?».</p>
+    <p>Разом із тим деякі поради автора, наприклад, про податки й інвестиції в нерухомість, стосуються США, і їх не можна прямо перенести на Україну. Проте головні ідеї про фінансову грамотність, активи й постійне навчання корисні кожному, особливо студентам-економістам.</p>
+  </div>
+  <div class="ornament">◆ ◆ ◆</div>
+
+</main>
+</body>
+</html>
