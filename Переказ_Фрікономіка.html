@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Переказ: Фрікономіка</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 0 14mm; }
+  @page cover { margin: 0; }
+  :root{
+    --green:#3d6b1e; --green-d:#26431a; --green-m:#6f9c2c; --green-l:#eef5e2;
+    --orange:#e2761b; --orange-d:#b85a0c; --orange-l:#fdf0e1;
+    --ink:#24291f; --muted:#6a7064; --cream:#fbf8f0;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; background:#fff; color:var(--ink); }
+  body{ font-family:'Lora', Georgia, serif; font-size:11.3pt; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  /* COVER */
+  .cover{ width:210mm; height:297mm; position:relative; overflow:hidden; page:cover; page-break-after:always;
+    background:var(--cream); padding:28mm 22mm 24mm; display:flex; flex-direction:column; }
+  .cover .band{ position:absolute; left:0; right:0; bottom:0; height:62mm; background:var(--green-d); }
+  .cover .band::before{ content:""; position:absolute; left:0; right:0; top:0; height:3mm; background:var(--orange); }
+  .kicker{ font-family:'Inter',sans-serif; letter-spacing:.35em; text-transform:uppercase; font-size:10pt; color:var(--orange-d); font-weight:600; }
+  .authors{ font-family:'Inter',sans-serif; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:12pt; color:var(--green-d); margin-top:10mm; }
+  .cover h1{ font-family:'Playfair Display',serif; font-weight:900; font-size:62pt; line-height:1; margin:4mm 0 0; color:var(--orange); letter-spacing:.01em; text-transform:uppercase; }
+  .tag{ font-family:'Playfair Display',serif; font-style:italic; font-size:17pt; color:var(--green); margin-top:5mm; max-width:120mm; line-height:1.3; }
+  .fruit{ position:absolute; right:20mm; top:118mm; width:92mm; height:92mm; }
+  .student{ position:relative; margin-top:auto; z-index:2; font-family:'Inter',sans-serif; font-size:11pt; color:#dfe9d3; line-height:1.7; }
+  .student b{ color:#fff; font-weight:600; font-size:13pt; }
+
+  /* PAGES */
+  .page{ padding:0 20mm; }
+  .sec{ margin:0 0 7mm; }
+  h2{ font-family:'Playfair Display',serif; color:var(--green); font-size:20pt; margin:0 0 3mm; line-height:1.15; break-after:avoid; break-inside:avoid; }
+  h2 small{ display:block; font-family:'Inter',sans-serif; font-size:8.5pt; letter-spacing:.3em; text-transform:uppercase; color:var(--orange-d); font-weight:600; margin-bottom:1mm; }
+  p{ margin:0 0 2.6mm; text-align:justify; hyphens:auto; }
+
+  .lesson{ position:relative; padding-left:21mm; margin:0 0 7mm; }
+  .lesson h2{ position:relative; font-size:16.5pt; padding-top:1mm; min-height:16mm; }
+  .num{ position:absolute; left:-21mm; top:0; width:16mm; height:16mm; border-radius:50%; background:var(--orange); color:#fff;
+    font-family:'Playfair Display',serif; font-weight:800; font-size:20pt; display:flex; align-items:center; justify-content:center; }
+  .lesson:nth-of-type(even) .num{ background:var(--green-m); }
+
+  .key{ background:var(--green-l); border-left:3.5pt solid var(--green-m); padding:3mm 4.5mm; margin:3mm 0 0; border-radius:0 2mm 2mm 0; font-size:10.6pt; break-inside:avoid; }
+  .key b{ font-family:'Inter',sans-serif; font-size:8pt; letter-spacing:.2em; text-transform:uppercase; color:var(--green); display:block; margin-bottom:.6mm; }
+  .quote{ font-family:'Playfair Display',serif; font-style:italic; font-size:14pt; color:var(--green-d); text-align:center; margin:5mm 8mm; line-height:1.35; break-inside:avoid; }
+  .quote::before{ content:"«"; color:var(--orange); } .quote::after{ content:"»"; color:var(--orange); }
+
+  .ideas{ display:grid; grid-template-columns:repeat(5,1fr); gap:2.5mm; margin:3mm 0 4mm; break-inside:avoid; }
+  .idea{ background:var(--green-d); color:#fff; border-radius:2mm; padding:3mm 2.5mm; font-family:'Inter',sans-serif; font-size:8.6pt; line-height:1.35; }
+  .idea span{ display:block; font-family:'Playfair Display',serif; color:var(--orange); font-size:16pt; line-height:1; margin-bottom:1.5mm; font-weight:800; }
+
+  .cards{ display:grid; gap:3.5mm; margin:3mm 0 3mm; break-inside:avoid; }
+  .cards.c3{ grid-template-columns:repeat(3,1fr); } .cards.c2{ grid-template-columns:1fr 1fr; }
+  .card{ border-radius:2.5mm; padding:3.2mm 3.8mm; font-size:10pt; line-height:1.45; background:var(--cream); border:1pt solid #e6dfcc; }
+  .card h4{ margin:0 0 1.2mm; font-family:'Playfair Display',serif; font-size:13pt; color:var(--green); }
+  .card.or{ background:var(--orange-l); border-color:#f3cfa8; } .card.or h4{ color:var(--orange-d); }
+  .card.gr{ background:var(--green-l); border-color:#cfe1b5; }
+  .card .big{ font-family:'Playfair Display',serif; font-weight:800; font-size:20pt; color:var(--orange-d); line-height:1.1; display:block; margin:1mm 0; }
+  .card ul{ margin:0; padding-left:4.5mm; } .card li{ margin-bottom:.6mm; }
+
+  table.cmp{ width:100%; border-collapse:separate; border-spacing:0; margin:3mm 0 3mm; font-size:10.2pt; break-inside:avoid; border-radius:2.5mm; overflow:hidden; border:1pt solid #dcd6c3; }
+  .cmp th{ font-family:'Inter',sans-serif; font-size:8.6pt; letter-spacing:.08em; text-transform:uppercase; padding:2.6mm 3mm; color:#fff; background:var(--green); text-align:left; }
+  .cmp th:last-child{ background:var(--orange); }
+  .cmp td{ padding:2.2mm 3mm; border-top:1pt solid #ebe5d4; vertical-align:top; line-height:1.4; }
+  .cmp td:first-child{ font-family:'Inter',sans-serif; font-size:8.8pt; font-weight:600; color:var(--muted); background:#faf8f2; width:30%; }
+  .cmp td:last-child{ background:var(--orange-l); font-weight:600; }
+
+  .pyr{ margin:4mm auto 3mm; width:150mm; break-inside:avoid; }
+  .pyr div{ margin:0 auto 1.5mm; color:#fff; text-align:center; padding:2.3mm 3mm; font-family:'Inter',sans-serif; font-size:9pt; line-height:1.35; border-radius:1.5mm; }
+  .pyr div b{ display:block; font-family:'Playfair Display',serif; font-size:12pt; }
+  .pyr .t1{ width:42%; background:var(--orange-d); } .pyr .t2{ width:68%; background:var(--orange); } .pyr .t3{ width:100%; background:var(--green-m); }
+
+  .vs{ display:grid; grid-template-columns:1fr 1fr; gap:3.5mm; margin:3mm 0; break-inside:avoid; }
+  .vs > div{ border-radius:2.5mm; padding:3.2mm 4mm; font-size:10pt; line-height:1.45; }
+  .vs h4{ margin:0 0 1.5mm; font-family:'Inter',sans-serif; font-size:8.6pt; letter-spacing:.12em; text-transform:uppercase; }
+  .vs ul{ margin:0; padding-left:0; list-style:none; } .vs li{ margin-bottom:1mm; padding-left:5.5mm; position:relative; }
+  .yes{ background:var(--green-l); border:1pt solid #cfe1b5; } .yes h4{ color:var(--green); } .yes li::before{ content:"✓"; position:absolute; left:0; color:var(--green-m); font-weight:700; }
+  .no{ background:#f6f2ea; border:1pt solid #e2dbcb; } .no h4{ color:var(--muted); } .no li::before{ content:"✕"; position:absolute; left:0; color:#b4a993; font-weight:700; }
+
+  .impr{ background:var(--orange-l); border-radius:3mm; padding:5mm 6mm 3mm; margin-top:3mm; }
+  .impr h2{ margin-bottom:2mm; color:var(--orange-d); }
+  .ornament{ text-align:center; color:var(--green-m); letter-spacing:.6em; margin:6mm 0 0; font-size:11pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">Переказ книги</div>
+  <div class="authors">Стівен Левітт · Стівен Дабнер</div>
+  <h1>Фрікономіка</h1>
+  <div class="tag">Економіст-бунтар досліджує прихований бік усього</div>
+  <svg class="fruit" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><clipPath id="L"><rect x="0" y="0" width="100" height="200"/></clipPath><clipPath id="R"><rect x="100" y="0" width="100" height="200"/></clipPath></defs>
+    <path d="M100 38 C 104 22, 112 12, 124 8" stroke="#5a3a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M108 30 C 126 14, 150 18, 156 26 C 140 36, 120 38, 108 30 Z" fill="#6f9c2c"/>
+    <g clip-path="url(#L)"><circle cx="100" cy="112" r="80" fill="#8cc63f"/><circle cx="100" cy="112" r="80" fill="none" stroke="#6f9c2c" stroke-width="3"/>
+      <ellipse cx="62" cy="80" rx="14" ry="22" fill="#b7e07a" opacity=".6"/></g>
+    <g clip-path="url(#R)"><circle cx="100" cy="112" r="80" fill="#f39a3a"/><circle cx="100" cy="112" r="68" fill="#f7b45c"/>
+      <g stroke="#fde3b8" stroke-width="2.5">
+        <line x1="100" y1="112" x2="168" y2="112"/><line x1="100" y1="112" x2="159" y2="78"/><line x1="100" y1="112" x2="134" y2="53"/>
+        <line x1="100" y1="112" x2="159" y2="146"/><line x1="100" y1="112" x2="134" y2="171"/><line x1="100" y1="112" x2="100" y2="44"/><line x1="100" y1="112" x2="100" y2="180"/></g>
+      <circle cx="100" cy="112" r="6" fill="#fde3b8"/></g>
+  </svg>
+  <div class="band"></div>
+  <div class="student">
+    Виконала: студентка 1 курсу, 2 групи<br>
+    <b>Печена Анастасія Олексіївна</b><br>
+    Факультет міжнародних економічних відносин
+  </div>
+</section>
+
+<main class="page">
+
+  <div class="sec">
+    <h2><small>Вступ</small>Про що ця книга</h2>
+    <p>Книгу «Фрікономіка» написали двоє авторів: Стівен Левітт – економіст із Чиказького університету, лауреат престижної медалі Джона Бейтса Кларка для молодих економістів, і Стівен Дабнер – журналіст, який спочатку писав про Левітта статтю для The New York Times. Книга вийшла у 2005 році й розійшлася мільйонами примірників.</p>
+    <p>Головна особливість книги в тому, що в ній немає однієї теми. Левітт не займається класичними питаннями економіки, такими як інфляція чи курс валют. Натомість він бере звичайні життєві ситуації й за допомогою даних та статистики шукає відповіді на несподівані питання: що спільного між учителями та борцями сумо, чому наркодилери живуть із мамами, чи впливає ім’я дитини на її майбутнє. Автори пишуть, що економіка – це насамперед наука про стимули, тобто про те, чому люди поводяться саме так, а не інакше.</p>
+    <p>Уже у вступі автори формулюють п’ять ідей, на яких побудована вся книга:</p>
+    <div class="ideas">
+      <div class="idea"><span>1</span>Стимули – основа сучасного життя</div>
+      <div class="idea"><span>2</span>Загальноприйнята думка часто помилкова</div>
+      <div class="idea"><span>3</span>Великі наслідки часто мають далекі й непомітні причини</div>
+      <div class="idea"><span>4</span>Експерти використовують свої знання у власних інтересах</div>
+      <div class="idea"><span>5</span>Якщо знати, що і як вимірювати, світ стає простішим</div>
+    </div>
+    <div class="quote">Мораль описує, яким ми хотіли б бачити світ, а економіка – яким він є насправді</div>
+  </div>
+
+  <div class="lesson">
+    <h2><span class="num">1</span><small>Розділ перший</small>Що спільного між учителями та борцями сумо?</h2>
+    <p>Перший розділ про стимули. Автори виділяють три їх види:</p>
+    <div class="cards c3">
+      <div class="card gr"><h4>Економічні</h4>гроші: зарплата, премія, штраф</div>
+      <div class="card"><h4>Соціальні</h4>думка інших людей, страх осуду чи сорому</div>
+      <div class="card or"><h4>Моральні</h4>власне відчуття, що правильно, а що ні</div>
+    </div>
+    <p>Найцікавіший приклад – дитячі садки в Ізраїлі. Батьки часто запізнювалися, коли забирали дітей, і вихователям доводилося залишатися після роботи. Тоді ввели штраф – приблизно 3 долари за запізнення. Здавалося б, запізнень мало стати менше, але їх стало вдвічі більше. Річ у тім, що раніше батьки відчували провину (моральний стимул), а тепер просто «платили» за додатковий час, і за такі невеликі гроші це було навіть вигідно. Навіть коли штраф скасували, кількість запізнень не зменшилася.</p>
+    <p>Далі автори показують, що коли стимули сильні, люди починають обманювати. У Чикаго від результатів тестів учнів залежала зарплата й кар’єра вчителів, і Левітт за допомогою аналізу відповідей знайшов класи, де вчителі явно виправляли відповіді учнів. Подібне він виявив і серед борців сумо в Японії: в останній день турніру борець, якому для збереження високого рангу була потрібна перемога, вигравав у суперника, якому вона вже була не потрібна, приблизно у 80 % випадків, хоча за статистикою мав би вигравати менше ніж у половині.</p>
+    <p>Окремо розповідається про Пола Фельдмана, який розвозив бублики по офісах і залишав там скриньку для грошей без продавця. Більшість людей платили чесно – приблизно 87–90 %. Цікаво, що в маленьких офісах люди були чеснішими, ніж у великих, а в погану погоду й перед стресовими святами платили гірше.</p>
+    <div class="key"><b>Головна думка</b>Будь-які правила треба продумувати, бо люди реагують на стимули зовсім не так, як очікують ті, хто ці правила створює. Поганий стимул може зробити тільки гірше.</div>
+  </div>
+
+  <div class="lesson">
+    <h2><span class="num">2</span><small>Розділ другий</small>Чим ку-клукс-клан схожий на агентів з нерухомості?</h2>
+    <p>Цей розділ про інформацію. Автори пояснюють, що часто одна сторона знає набагато більше, ніж інша, і використовує це. Спочатку вони розповідають про журналіста Стетсона Кеннеді, який проник у ку-клукс-клан і передав його таємні паролі та ритуали авторам популярної радіопрограми про Супермена. Коли діти по всій країні почали гратися в «Супермена проти клану», організація стала посміховиськом і втратила свою силу. Тобто таємна інформація була головною зброєю клану.</p>
+    <p>Так само, на думку авторів, працюють агенти з нерухомості. Вони знають ринок краще за клієнта, але їхні інтереси не збігаються з інтересами клієнта:</p>
+    <table class="cmp">
+      <tr><th></th><th>Будинок клієнта</th><th>Власний будинок агента</th></tr>
+      <tr><td>Скільки агент отримує з кожних додаткових 10 000 $ ціни</td><td>лише близько 150 $ комісії</td><td>усі 10 000 $</td></tr>
+      <tr><td>Як поводиться агент</td><td>переконує швидше погодитися на першу пропозицію</td><td>не поспішає й чекає вигіднішої ціни</td></tr>
+      <tr><td>Результат</td><td>будинок продається швидше й дешевше</td><td>будинок продається в середньому на ~10 днів довше і більш ніж на 3 % дорожче</td></tr>
+    </table>
+    <p>Цікаво, що навіть слова в оголошеннях щось означають: такі розмиті слова, як «чудовий» чи «гарний район», частіше трапляються в оголошеннях про дешевші будинки, а конкретні описи, наприклад, «граніт» чи «клен», – у дорожчих. Автори пишуть, що інтернет зменшує таку нерівність, адже тепер звичайна людина може сама порівняти ціни, і це вже знизило, наприклад, ціни на страхування життя.</p>
+    <div class="key"><b>Головна думка</b>Інформація – це сила. Той, хто знає більше, може використати це на свою користь, тому варто завжди думати, які інтереси має експерт, що дає тобі пораду.</div>
+  </div>
+
+  <div class="lesson">
+    <h2><span class="num">3</span><small>Розділ третій</small>Чому наркодилери живуть зі своїми мамами?</h2>
+    <p>Мені цей розділ здався найцікавішим. Аспірант-соціолог Судгір Венкатеш кілька років спілкувався з вуличною бандою в Чикаго, а її ватажок на ім’я Джей-Ті показав йому фінансові записи банди за чотири роки. Виявилося, що банда влаштована, як звичайна компанія, наприклад, McDonald’s: невелика кількість людей угорі отримує великі гроші, а більшість унизу заробляє дуже мало.</p>
+    <div class="pyr">
+      <div class="t1"><b>Керівництво банди</b>великі прибутки</div>
+      <div class="t2"><b>Джей-Ті (ватажок району)</b>близько 100 000 $ на рік</div>
+      <div class="t3"><b>Рядові продавці</b>близько 3,30 $ на годину – менше за мінімальну зарплату, і ризик загинути приблизно 1 до 4 за чотири роки</div>
+    </div>
+    <p>Тому більшість наркодилерів і живуть із мамами – у них просто немає грошей на власне житло. Але навіщо тоді вони цим займаються? Автори пояснюють це як «турнір»: усі хочуть потрапити на вершину, хоча вдається це одиницям. Так само тисячі людей їдуть до Голлівуду, працюють офіціантами й мріють стати зірками.</p>
+    <p>На початку розділу автори також показують, як створюється «загальноприйнята думка». Наприклад, компанія, що виробляла антисептик Listerine, у рекламі перетворила неприємний запах із рота на страшну «хворобу» – галітоз, і продажі різко зросли. А цифру «3 мільйони безпритульних» в США, яку повторювали всі ЗМІ, один активіст, за його ж словами, просто вигадав.</p>
+    <div class="key"><b>Головна думка</b>Варто перевіряти навіть те, що «всі знають». А великий прибуток зазвичай дістається тим, хто на вершині, а не тим, хто найбільше ризикує.</div>
+  </div>
+
+  <div class="lesson">
+    <h2><span class="num">4</span><small>Розділ четвертий</small>Куди поділися всі злочинці?</h2>
+    <p>На початку 1990-х років експерти в США прогнозували різке зростання злочинності. Але сталося навпаки: злочинність почала швидко падати. Пізніше експерти пояснювали це по-різному, і Левітт перевіряє кожне пояснення на даних:</p>
+    <div class="vs">
+      <div class="yes"><h4>Справді вплинуло</h4><ul><li>більше поліцейських</li><li>більше ув’язнених</li><li>спад епідемії кокаїну-крек</li><li>і головне – легалізація абортів</li></ul></div>
+      <div class="no"><h4>Майже не вплинуло</h4><ul><li>нові методи роботи поліції</li><li>зростання економіки</li><li>закони про зброю</li><li>старіння населення</li></ul></div>
+    </div>
+    <p>Найсміливіша й найсуперечливіша ідея книги така: у 1973 році в США легалізували аборти (справа «Роу проти Вейда»), і через це народилося менше небажаних дітей, які росли б у бідності й без належного виховання, а отже, мали б більший ризик стати злочинцями. Приблизно через 18 років, коли це покоління мало б досягти «злочинного віку», злочинність і почала падати. Як протилежний приклад автори наводять Румунію: у 1966 році диктатор Чаушеску заборонив аборти, і діти, народжені після цього, згодом гірше навчалися й частіше порушували закон.</p>
+    <p>Автори одразу підкреслюють, що це не моральна оцінка абортів, а лише статистичний зв’язок. Але саме цей розділ викликав найбільше суперечок.</p>
+    <div class="key"><b>Головна думка</b>Великі зміни часто мають непомітні причини, що з’явилися багато років тому. А пояснення експертів не завжди підтверджуються даними.</div>
+  </div>
+
+  <div class="lesson">
+    <h2><span class="num">5</span><small>Розділ п’ятий</small>Що робить батьків ідеальними?</h2>
+    <p>Батьки постійно хвилюються через різні небезпеки, але часто бояться не того. Автори наводять приклад: дитина набагато частіше гине, потонувши в басейні, ніж від вогнепальної зброї. На кожні 11 тисяч басейнів у США припадає одна смерть дитини, а на мільйон із гаком пістолетів – одна. Тобто басейн приблизно в 100 разів небезпечніший. Ми боїмося того, що здається страшним і про що часто говорять, а не того, що насправді небезпечно.</p>
+    <p>Далі автори аналізують великі дані про успішність тисяч американських школярів і з’ясовують, що впливає на те, як дитина навчається:</p>
+    <div class="vs">
+      <div class="yes"><h4>Пов’язане з успіхами</h4><ul><li>батьки мають високу освіту</li><li>батьки мають високий соціальний статус</li><li>мама народила першу дитину після 30</li><li>удома багато книжок</li><li>батьки беруть участь у шкільному житті</li></ul></div>
+      <div class="no"><h4>Майже не пов’язане</h4><ul><li>батьки щодня читають дитині</li><li>дитину водять до музеїв</li><li>мама не працювала до школи</li><li>дитина часто дивиться телевізор</li><li>родина переїхала в кращий район</li></ul></div>
+    </div>
+    <p>Тобто важливіше не те, що батьки роблять, а те, ким вони є. Наприклад, книжки вдома не роблять дитину розумнішою самі по собі, але вони показують, що батьки освічені й цінують навчання.</p>
+    <div class="key"><b>Головна думка</b>Ми часто плутаємо причину й зв’язок. Те, що дві речі трапляються разом, ще не означає, що одна спричиняє іншу.</div>
+  </div>
+
+  <div class="lesson">
+    <h2><span class="num">6</span><small>Розділ шостий</small>Чи впливає ім’я на долю дитини?</h2>
+    <p>Останній розділ продовжує тему батьків. Автори розповідають історію з Нью-Йорка: батько назвав одного сина Winner («Переможець»), а іншого – Loser («Невдаха»). У результаті «Невдаха» став успішним детективом поліції, а «Переможець» мав проблеми із законом. Тобто ім’я саме по собі долю не визначає.</p>
+    <p>За допомогою даних про мільйони новонароджених у Каліфорнії автори показують, що дуже незвичні імена частіше дають у бідніших і менш освічених сім’ях. Тому людина з таким ім’ям у середньому має гірші результати в житті, але не через ім’я, а через умови, у яких вона росла. Ім’я лише сигналізує, з якої родини походить дитина.</p>
+    <p>Ще одне цікаве спостереження: популярні імена «мігрують». Спочатку нові імена обирають заможні й освічені сім’ї, потім їх переймають інші, а коли ім’я стає надто поширеним, заможні батьки вже шукають нове.</p>
+    <div class="key"><b>Головна думка</b>Ім’я – це не причина успіху, а лише сигнал про сім’ю. Важливо відрізняти те, що впливає, від того, що просто трапляється разом.</div>
+  </div>
+
+  <div class="sec">
+    <h2><small>Епілог</small>Два шляхи до Гарварду</h2>
+    <p>Наприкінці автори розповідають про двох хлопців. Перший виріс у благополучній сім’ї в передмісті Чикаго, мав турботливих батьків і чудово навчався. Другий ріс у бідній родині з багатьма проблемами, без підтримки дорослих. Здавалося б, усе зрозуміло, але обидва вступили до Гарварду.</p>
+    <div class="cards c2">
+      <div class="card"><h4>Перший хлопець</h4>благополучна сім’я, гарні умови →<span class="big">Тед Качинський</span>відомий злочинець «Унабомбер»</div>
+      <div class="card or"><h4>Другий хлопець</h4>бідність, складне дитинство →<span class="big">Роланд Фраєр</span>відомий економіст, професор Гарварду</div>
+    </div>
+    <p>Цим прикладом автори показують, що статистика описує ймовірність, але не вирішує долю конкретної людини.</p>
+  </div>
+
+  <div class="impr">
+    <h2><small>Висновок</small>Мої враження</h2>
+    <p>Книга мені сподобалася тим, що вона зовсім не схожа на підручник з економіки. Вона читається як збірка цікавих історій, і після кожного розділу хочеться подивитися на звичні речі по-новому. Найбільше мені запам’ятався приклад зі штрафом у дитячому садку – він дуже добре показує, що люди реагують на стимули не так, як очікуєш, – а також розділ про наркодилерів, який зруйнував стереотип, що це «легкі гроші».</p>
+    <p>Разом із тим деякі висновки книги, особливо про зв’язок абортів і злочинності, звучать дуже сміливо, і з ними погоджуються не всі вчені. Також у книзі немає однієї головної теми, тому вона іноді здається трохи розрізненою.</p>
+    <p>Проте головне, чого вчить ця книга, – мислити нестандартно, не довіряти сліпо «загальноприйнятій думці», перевіряти все на фактах і завжди питати себе, які стимули стоять за поведінкою людей. Для майбутнього економіста, на мою думку, це одне з найважливіших умінь.</p>
+  </div>
+  <div class="ornament">● ● ●</div>
+
+</main>
+</body>
+</html>
